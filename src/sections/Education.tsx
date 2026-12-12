@@ -1,87 +1,214 @@
 import { motion } from 'framer-motion';
-import { FaGraduationCap } from 'react-icons/fa';
+import { FiBriefcase, FiAward, FiBookOpen, FiCalendar } from 'react-icons/fi';
 
-interface EducationItem {
-  degree: string;
-  institution: string;
-  details: string;
+interface ExperienceItem {
+  role: string;
+  organization: string;
+  period: string;
+  description: string;
 }
 
-const educationData: EducationItem[] = [
+const experienceList: ExperienceItem[] = [
   {
-    degree: 'BS Computer Science',
-    institution: 'University of Agriculture, Faisalabad',
-    details: '2024 – 2028 (Expected) · Current CGPA: 3.0+',
+    role: 'Product Manager',
+    organization: 'CalmSteps',
+    period: 'Present',
+    description:
+      'Leading product strategy, execution, and interactive learning workflows for CalmSteps.',
   },
   {
-    degree: 'AI, Data Science \u0026 Agentic AI Course',
-    institution: 'Saylani Mass IT Training',
-    details: '2025 – 2026 · In Progress',
+    role: 'Startup Founder',
+    organization: 'KiDoTales & CalmSteps',
+    period: 'Ongoing',
+    description:
+      'Building KiDoTales (children’s Islamic educational storytelling platform) and CalmSteps — a video-based interactive platform designed for autistic children to improve engagement, develop self-grooming habits, and build essential daily-life skills.',
   },
   {
-    degree: 'FSc Pre-Medical',
-    institution: 'KIPS College',
-    details: '2021 – 2023 · Marks: 957/1100 (87%)',
+    role: 'DSA Instructor & Agentic AI Workshop Lead',
+    organization: 'iCodeGuru',
+    period: 'Teaching Faculty',
+    description:
+      'Taught 200+ students Data Structures, Algorithms, and time complexity, and conducted hands-on workshops on Agentic AI, LLMs, and business automation.',
   },
   {
-    degree: 'Matric Science',
-    institution: 'Sacred Angel School',
-    details: '2019 – 2021 · Marks: 1074/1100 (97.6%)',
+    role: 'Flutter Development Intern',
+    organization: 'Developer Hub',
+    period: 'Nov – Dec 2025',
+    description:
+      'Developed responsive Flutter UI screens and state-managed components for a cross-platform Todo application.',
+  },
+  {
+    role: 'API Development Intern',
+    organization: 'Nexus AI',
+    period: 'Oct – Nov 2025',
+    description:
+      'Worked on REST API development, endpoint architecture, and backend integration.',
+  },
+  {
+    role: 'Mobile Application Development Intern',
+    organization: 'Developer Hub',
+    period: 'Jul – Sep 2025',
+    description:
+      'Contributed to mobile application development and cross-platform feature implementation.',
+  },
+];
+
+const achievements = [
+  {
+    title: 'Harvard CS50x Puzzle Day — Global 1st Place',
+    detail: 'Solved 8/9 and 9/9 puzzles across the 2024 and 2025 global challenges.',
+  },
+  {
+    title: 'Google AI Seekho Hackathon (Challenge 3)',
+    detail: 'Built CIRO Lahore — a crisis detection and response automation pipeline using FastAPI.',
+  },
+  {
+    title: 'Banoqabil PK / UCP Lahore Hackathon',
+    detail: 'Collaborated on AgriLux, an agriculture-focused technology advisory platform.',
+  },
+  {
+    title: '400+ LeetCode Problems & Coding Competitions',
+    detail: 'Participant in Meta Hacker Cup 2024 and Calico — UC Berkeley Coding Challenge.',
+  },
+  {
+    title: 'AI Engineer: Certified Specialist — SMIT',
+    detail: 'Completed AI & Data Science / Agentic AI training at Saylani Mass IT Training.',
+  },
+];
+
+const educationList = [
+  {
+    degree: 'BS Information Technology (BS IT)',
+    institution: 'University of Agriculture Faisalabad (UAF)',
+    period: '2024 – 2028',
+    detail: 'CGPA: 3.4 / 4.00 · HEC Need-Based Scholar · CM Laptop Scheme Recipient',
+  },
+  {
+    degree: 'AI & Data Science / Agentic AI',
+    institution: 'Saylani Mass IT Training (SMIT)',
+    period: '2025 – 2026',
+    detail: 'Python, FastAPI, databases, LLMs, LangChain, LangGraph, CrewAI, n8n, Make.com, OpenAI SDK.',
   },
 ];
 
 export default function Education() {
   return (
-    <section id="education" className="relative py-20 md:py-32 px-4" style={{ zIndex: 1 }}>
-      <div className="max-w-[700px] mx-auto">
-        {/* Section Title */}
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
+    <section
+      id="experience"
+      className="relative py-[65px] md:py-[100px] px-5 sm:px-6"
+    >
+      <div className="max-w-[1200px] mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="font-['Space_Grotesk'] text-3xl md:text-4xl font-semibold text-center mb-12 md:mb-16"
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="mb-12"
         >
-          <span className="text-gradient">Education</span>
-        </motion.h2>
+          <span className="text-label uppercase text-[var(--accent-primary)] block mb-2">
+            Background
+          </span>
+          <h2 className="heading-section mb-3">Experience &amp; Achievements</h2>
+          <p className="text-body max-w-[620px]">
+            Startup building, internships, DSA instruction at iCodeGuru, hackathons, and university
+            education.
+          </p>
+        </motion.div>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Vertical Line */}
-          <motion.div
-            initial={{ height: 0 }}
-            whileInView={{ height: '100%' }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 1, ease: 'easeOut' }}
-            className="absolute left-4 md:left-6 top-0 w-px bg-[rgba(160,160,184,0.3)]"
-            style={{ zIndex: 0 }}
-          />
+        {/* Experience Grid */}
+        <div className="mb-14">
+          <div className="flex items-center gap-2.5 mb-6">
+            <FiBriefcase className="text-[var(--accent-primary)]" size={20} />
+            <h3 className="heading-sub">Experience &amp; Teaching</h3>
+          </div>
 
-          <div className="space-y-6 md:space-y-8">
-            {educationData.map((item, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {experienceList.map((exp, idx) => (
               <motion.div
-                key={item.degree}
-                initial={{ opacity: 0, x: -25 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.45, delay: i * 0.12, ease: 'easeOut' }}
-                className="relative flex gap-3 md:gap-6"
+                key={`${exp.role}-${exp.organization}`}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.4, delay: idx * 0.05, ease: 'easeOut' }}
+                whileHover={{ y: -4 }}
+                className="clay-card p-6 flex flex-col justify-between"
               >
-                {/* Icon */}
-                <div className="relative z-10 flex-shrink-0 w-9 h-9 md:w-12 md:h-12 rounded-full bg-[rgba(15,22,41,0.8)] border border-[rgba(124,77,255,0.3)] flex items-center justify-center">
-                  <FaGraduationCap className="text-[#7c4dff]" size={15} />
-                </div>
-
-                {/* Card */}
-                <div className="glass rounded-xl p-4 md:p-5 flex-1 border-l-[3px] border-l-[#7c4dff]">
-                  <h4 className="font-['Space_Grotesk'] text-sm sm:text-base md:text-lg font-medium text-white mb-1">
-                    {item.degree}
-                  </h4>
-                  <p className="text-[#b388ff] text-xs sm:text-sm mb-1">{item.institution}</p>
-                  <p className="text-[#a0a0b8] text-xs sm:text-sm">{item.details}</p>
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span className="text-[13px] font-semibold text-[var(--accent-primary)]">
+                      {exp.organization}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--text-secondary)] bg-[var(--bg-elevated)] border border-[var(--border-color)] px-2.5 py-1 rounded-[8px]">
+                      <FiCalendar size={12} />
+                      {exp.period}
+                    </span>
+                  </div>
+                  <h4 className="heading-card text-[var(--text-primary)] mb-2">{exp.role}</h4>
+                  <p className="text-[var(--text-secondary)] text-[15px] leading-[1.65]">
+                    {exp.description}
+                  </p>
                 </div>
               </motion.div>
             ))}
+          </div>
+        </div>
+
+        {/* Achievements + Education */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-2.5 mb-6">
+              <FiAward className="text-[var(--accent-primary)]" size={20} />
+              <h3 className="heading-sub">Hackathons &amp; Achievements</h3>
+            </div>
+            <div className="space-y-4">
+              {achievements.map((item, idx) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.35, delay: idx * 0.04, ease: 'easeOut' }}
+                  className="clay-card p-5"
+                >
+                  <h4 className="text-[16px] font-semibold text-[var(--text-primary)] mb-1">
+                    {item.title}
+                  </h4>
+                  <p className="text-[var(--text-secondary)] text-[14px] leading-[1.6]">
+                    {item.detail}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-2.5 mb-6">
+              <FiBookOpen className="text-[var(--accent-primary)]" size={20} />
+              <h3 className="heading-sub">Education</h3>
+            </div>
+            <div className="space-y-4">
+              {educationList.map((edu, idx) => (
+                <motion.div
+                  key={edu.degree}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.35, delay: idx * 0.06, ease: 'easeOut' }}
+                  className="clay-card p-6 border-l-4 border-l-[var(--accent-primary)]"
+                >
+                  <span className="text-[12px] font-semibold text-[var(--accent-primary)] block mb-1">
+                    {edu.period}
+                  </span>
+                  <h4 className="heading-card text-[var(--text-primary)] mb-1">{edu.degree}</h4>
+                  <p className="text-[var(--text-primary)]/80 text-[14px] font-medium mb-2">
+                    {edu.institution}
+                  </p>
+                  <p className="text-[var(--text-secondary)] text-[14px] leading-[1.6]">
+                    {edu.detail}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

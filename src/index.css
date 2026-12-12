@@ -1,227 +1,336 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* Default: White & Light Blue Claymorphism Theme */
   :root {
-    --background: 240 25% 4%;
-    --foreground: 0 0% 98%;
-    --card: 230 30% 8%;
-    --card-foreground: 0 0% 98%;
-    --popover: 230 30% 8%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 262 100% 65%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 230 30% 12%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 230 20% 15%;
-    --muted-foreground: 240 10% 72%;
-    --accent: 187 100% 50%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 262 60% 25%;
-    --input: 230 30% 12%;
-    --ring: 262 100% 65%;
-    --radius: 0.75rem;
+    --bg-primary: #F4F8FF;
+    --bg-secondary: #EBF3FF;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F8FBFF;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --accent-primary: #2563EB;
+    --accent-secondary: #0EA5E9;
+    --accent-soft: #E0F2FE;
+    --border-color: rgba(148, 184, 232, 0.45);
+    --success-color: #16A34A;
 
-    --space-black: #0a0a0f;
-    --navy-blue: #0f1629;
-    --violet-primary: #7c4dff;
-    --violet-light: #b388ff;
-    --cyan-glow: #00e5ff;
-    --star-white: rgba(255, 255, 255, 0.8);
-    --moon-gray: #a0a0b8;
-    --orbit-gray: rgba(160, 160, 184, 0.3);
-    --glass-card: rgba(15, 22, 41, 0.6);
-    --glass-border: rgba(124, 77, 255, 0.15);
+    /* Claymorphism Shadows (Light) */
+    --clay-shadow:
+      0 14px 30px -10px rgba(37, 99, 235, 0.14),
+      0 6px 14px -6px rgba(15, 23, 42, 0.06),
+      inset 0 2px 4px rgba(255, 255, 255, 0.95),
+      inset 0 -3px 8px rgba(147, 197, 253, 0.28);
+    --clay-shadow-hover:
+      0 20px 38px -10px rgba(37, 99, 235, 0.22),
+      0 8px 18px -6px rgba(15, 23, 42, 0.08),
+      inset 0 2px 5px rgba(255, 255, 255, 1),
+      inset 0 -3px 10px rgba(56, 189, 248, 0.32);
+    --clay-pill-shadow:
+      0 6px 14px -4px rgba(37, 99, 235, 0.12),
+      inset 0 1px 2px rgba(255, 255, 255, 0.9),
+      inset 0 -2px 4px rgba(147, 197, 253, 0.22);
+    --clay-btn-primary:
+      0 12px 24px -6px rgba(37, 99, 235, 0.42),
+      inset 0 2px 4px rgba(255, 255, 255, 0.35),
+      inset 0 -3px 6px rgba(29, 78, 216, 0.45);
+  }
+
+  /* Optional Dark Claymorphism Theme */
+  html.dark {
+    --bg-primary: #0B1120;
+    --bg-secondary: #101827;
+    --bg-surface: #151F32;
+    --bg-elevated: #1B2940;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --accent-primary: #38BDF8;
+    --accent-secondary: #0EA5E9;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --border-color: rgba(56, 189, 248, 0.18);
+    --success-color: #22C55E;
+
+    /* Claymorphism Shadows (Dark) */
+    --clay-shadow:
+      0 16px 32px -10px rgba(2, 6, 23, 0.65),
+      inset 0 1px 2px rgba(255, 255, 255, 0.08),
+      inset 0 -4px 10px rgba(2, 6, 23, 0.45);
+    --clay-shadow-hover:
+      0 22px 40px -10px rgba(2, 6, 23, 0.8),
+      0 0 0 1px rgba(56, 189, 248, 0.35),
+      inset 0 1px 3px rgba(255, 255, 255, 0.12),
+      inset 0 -4px 12px rgba(14, 165, 233, 0.18);
+    --clay-pill-shadow:
+      0 6px 14px -4px rgba(2, 6, 23, 0.5),
+      inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    --clay-btn-primary:
+      0 12px 24px -6px rgba(56, 189, 248, 0.35),
+      inset 0 2px 3px rgba(255, 255, 255, 0.35),
+      inset 0 -3px 6px rgba(2, 132, 199, 0.4);
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    transition: background-color 250ms ease, color 250ms ease;
   }
 
   body {
-    font-family: 'Inter', system-ui, sans-serif;
-    background-color: var(--space-black);
-    color: var(--star-white);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.7;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 16px;
+    }
   }
 
   * {
-    @apply border-border/20;
+    border-color: var(--border-color);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
   }
 }
 
-/* Star Field Animations */
-@keyframes twinkle {
-  0%, 100% { opacity: 0.2; }
-  50% { opacity: 1; }
+/* Typography */
+.heading-hero {
+  font-size: clamp(36px, 5.2vw, 60px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
 }
 
-@keyframes shoot {
-  0% {
-    transform: translateX(0) translateY(0) rotate(-45deg);
-    opacity: 1;
+.heading-section {
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.heading-sub {
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.heading-project {
+  font-size: clamp(19px, 2vw, 22px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.heading-card {
+  font-size: clamp(18px, 1.8vw, 20px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.text-body {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 768px) {
+  .text-body {
+    font-size: 16px;
   }
-  100% {
-    transform: translateX(-500px) translateY(500px) rotate(-45deg);
-    opacity: 0;
-  }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+.text-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
 }
 
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
+/* Claymorphism Surfaces */
+.clay-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  box-shadow: var(--clay-shadow);
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease, background-color 250ms ease;
 }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 40px rgba(124, 77, 255, 0.4), 0 0 80px rgba(124, 77, 255, 0.2); }
-  50% { box-shadow: 0 0 60px rgba(124, 77, 255, 0.6), 0 0 100px rgba(124, 77, 255, 0.3); }
+.clay-card:hover {
+  box-shadow: var(--clay-shadow-hover);
+  border-color: var(--accent-primary);
 }
 
-@keyframes progress-fill {
-  from { width: 0%; }
+.clay-pill {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 9999px;
+  box-shadow: var(--clay-pill-shadow);
 }
 
-@keyframes draw-line {
-  from { height: 0; }
-  to { height: 100%; }
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 24px;
+  min-height: 46px;
+  border-radius: 14px;
+  box-shadow: var(--clay-btn-primary);
+  transition: transform 250ms ease, filter 250ms ease, box-shadow 250ms ease;
+  cursor: pointer;
 }
 
-/* Glassmorphism Utilities */
-.glass {
-  background: rgba(15, 22, 41, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(124, 77, 255, 0.15);
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
 }
 
-.glass-input {
-  background: rgba(15, 22, 41, 0.8);
-  border: 1px solid rgba(124, 77, 255, 0.2);
-  border-radius: 8px;
-  padding: 14px 16px;
-  color: white;
-  transition: all 0.3s ease;
+.btn-primary:active {
+  transform: translateY(0);
 }
 
-.glass-input:focus {
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 22px;
+  min-height: 46px;
+  border-radius: 14px;
+  box-shadow: var(--clay-pill-shadow);
+  transition: transform 250ms ease, border-color 250ms ease, color 250ms ease, background-color 250ms ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* Inputs */
+.form-input {
+  width: 100%;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 15px;
+  min-height: 46px;
+  color: var(--text-primary);
+  font-size: 15px;
+  box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
+  transition: border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input:focus {
   outline: none;
-  border-color: var(--violet-primary);
-  box-shadow: 0 0 20px rgba(124, 77, 255, 0.2);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
 }
 
-.glass-input::placeholder {
-  color: var(--moon-gray);
-}
-
-/* Text Gradient */
-.text-gradient {
-  background: linear-gradient(135deg, #ffffff, #b388ff);
+/* Accent Text Gradient */
+.text-accent-gradient {
+  background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Glow Effects */
-.glow-violet {
-  box-shadow: 0 0 30px rgba(124, 77, 255, 0.3);
+html.dark .text-accent-gradient {
+  background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.glow-cyan {
-  box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+/* Subtle Float Animation for Clay Orbs */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
-/* Scrollbar Styling */
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--space-black);
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(124, 77, 255, 0.4);
-  border-radius: 4px;
+  background: rgba(37, 99, 235, 0.28);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(124, 77, 255, 0.6);
+  background: var(--accent-primary);
 }
 
-/* Selection */
 ::selection {
-  background: rgba(124, 77, 255, 0.4);
-  color: white;
+  background: rgba(37, 99, 235, 0.2);
+  color: var(--text-primary);
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Remove tap highlight on mobile */
-* {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Better touch scrolling on mobile */
-body {
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Hide scrollbar on mobile for horizontal scroll containers */
-@media (max-width: 767px) {
-  ::-webkit-scrollbar {
-    width: 0;
-    height: 4px;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(124, 77, 255, 0.3);
-    border-radius: 2px;
-  }
-}
-
-/* Performance: Use GPU for animations */
-.glass {
-  transform: translateZ(0);
-}
-
-/* ==========================================
-   MOBILE PERFORMANCE — KEY OPTIMIZATIONS
-   ========================================== */
-
-/* On mobile: replace expensive backdrop-blur with a solid dark bg */
-@media (max-width: 767px) {
-  .glass {
-    background: rgba(12, 18, 36, 0.92);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  /* Disable float animation on mobile — saves CPU */
-  [style*="float"] {
-    animation: none !important;
-  }
-
-  /* Reduce box-shadow complexity */
-  .glass {
-    box-shadow: none;
-  }
-}
-
-/* Content-visibility: skip offscreen rendering */
-#about,
-#skills,
-#projects,
-#education,
-#contact {
-  content-visibility: auto;
-  contain-intrinsic-size: 0 600px;
 }

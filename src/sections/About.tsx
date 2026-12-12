@@ -1,154 +1,202 @@
 import { motion } from 'framer-motion';
-import { FiCpu, FiCode, FiMic } from 'react-icons/fi';
+import {
+  FiBookOpen,
+  FiActivity,
+  FiUsers,
+  FiAward,
+  FiBriefcase,
+} from 'react-icons/fi';
 
-const services = [
+const startups = [
   {
-    icon: FiCpu,
-    title: 'AI & Agentic Systems',
+    icon: FiBookOpen,
+    badge: 'Founder · EdTech Startup',
+    title: 'KiDoTales',
     description:
-      'Build autonomous AI agents that automate tasks and solve real problems using LangChain, RAG, and OpenAI SDKs.',
+      'A children’s Islamic educational storytelling platform across four categories: Daily Islamic, Historic, Moral, and Education. Built with separate frontend and backend connected to Supabase, featuring admin workflows for uploads, drafts, pending review, and publishing.',
+    tags: ['React', 'Supabase', 'Admin Workflows'],
   },
   {
-    icon: FiCode,
-    title: 'Full Stack Development',
+    icon: FiActivity,
+    badge: 'Founder · Autism-Focused Startup',
+    title: 'CalmSteps — Autism-Focused Learning Startup',
     description:
-      'From backend APIs to modern UIs — Flutter, React, Node.js, and FastAPI.',
-  },
-  {
-    icon: FiMic,
-    title: 'Public Speaking',
-    description:
-      'Share my journey to inspire others to chase their dreams in tech.',
+      'A video-based interactive platform designed for autistic children to improve engagement, develop self-grooming habits, and build essential daily-life skills.',
+    tags: ['Interactive Video', 'Daily-Life Skills', 'Low-Stimulation UI'],
   },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="relative py-20 md:py-32 px-4" style={{ zIndex: 1 }}>
+    <section
+      id="about"
+      className="relative py-[65px] md:py-[100px] px-5 sm:px-6"
+    >
       <div className="max-w-[1200px] mx-auto">
-        {/* Section Title */}
-        <motion.h2
-          initial={{ opacity: 0, y: 25 }}
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="font-['Space_Grotesk'] text-3xl md:text-4xl font-semibold text-center mb-12 md:mb-16"
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="mb-10"
         >
-          About <span className="text-gradient">Me</span>
-        </motion.h2>
+          <span className="text-label uppercase text-[var(--accent-primary)] block mb-2">
+            About Me
+          </span>
+          <h2 className="heading-section">
+            Startups, Teaching &amp; Engineering
+          </h2>
+        </motion.div>
 
-        {/* Photo + Bio Row — stacked on mobile, side-by-side on lg */}
-        <div className="grid lg:grid-cols-5 gap-8 md:gap-10 mb-12 md:mb-16">
-          {/* Profile Photo */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+        {/* 1. STARTUPS FIRST */}
+        <div className="mb-12">
+          <motion.h3
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="lg:col-span-3"
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.4 }}
+            className="heading-sub mb-5"
           >
-            <div className="glass rounded-2xl overflow-hidden">
-              <div className="relative aspect-video bg-[#0f1629] overflow-hidden">
-                <img
-                  src="/assets/images/ali_desk.jpg"
-                  alt="Muhammad Ali — AI Engineer at coding desk"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-                {/* Subtle gradient overlay at bottom */}
-                <div
-                  className="absolute inset-x-0 bottom-0 h-16 pointer-events-none"
-                  style={{
-                    background:
-                      'linear-gradient(to top, rgba(10,10,15,0.7), transparent)',
-                  }}
-                />
-                {/* Badge */}
-                <div className="absolute bottom-3 left-4 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#7c4dff] animate-pulse" />
-                  <span className="text-white text-xs font-medium bg-[rgba(10,10,15,0.6)] backdrop-blur-sm px-3 py-1 rounded-full">
-                    AI Engineer
-                  </span>
+            My Startups
+          </motion.h3>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {startups.map((st, idx) => (
+              <motion.div
+                key={st.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.45, delay: idx * 0.1, ease: 'easeOut' }}
+                whileHover={{ y: -5 }}
+                className="clay-card p-6 sm:p-7 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-4">
+                    <span className="text-[12px] font-semibold uppercase tracking-wider text-[var(--accent-primary)] bg-[var(--accent-soft)] px-3 py-1 rounded-full">
+                      {st.badge}
+                    </span>
+                    <div className="w-11 h-11 rounded-[14px] bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
+                      <st.icon size={20} />
+                    </div>
+                  </div>
+
+                  <h4 className="heading-card text-[var(--text-primary)] mb-2.5">
+                    {st.title}
+                  </h4>
+                  <p className="text-[var(--text-secondary)] text-[15px] leading-[1.68] mb-5">
+                    {st.description}
+                  </p>
                 </div>
-              </div>
-              <p className="text-center text-[#a0a0b8] text-xs sm:text-sm py-3 px-4">
-                Muhammad Ali · Building the future with Agentic AI
-              </p>
-            </div>
-          </motion.div>
 
-          {/* Bio */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.5, delay: 0.12, ease: 'easeOut' }}
-            className="lg:col-span-2 flex flex-col justify-center"
-          >
-            <h3 className="font-['Space_Grotesk'] text-xl md:text-2xl font-medium text-white mb-4">
-              AI Software Engineer
-            </h3>
-            <p className="text-[#a0a0b8] leading-relaxed mb-6 text-sm md:text-base">
-              <span className="text-[#7c4dff]">Passionate AI Innovator</span> and
-              Information Technology scholar at the University of Agriculture,
-              focused on architecting state-of-the-art{' '}
-              <span className="text-[#7c4dff]">Agentic AI ecosystems</span>. I
-              specialize in designing autonomous workflows, intelligent automation,
-              and{' '}
-              <span className="text-[#7c4dff]">scalable full-stack applications</span>{' '}
-              that transform complex business challenges into seamless digital
-              experiences. With a core focus on autonomous decision-making systems
-              and robust software architecture, I am dedicated to pushing the
-              boundaries of what's possible in the world of intelligent technology.
-              Outside coding, you'll find me speaking on stage or exploring new AI
-              frontiers.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="flex-1 sm:flex-none text-center px-6 py-2.5 bg-[#7c4dff] text-white font-semibold rounded-full text-sm transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(124,77,255,0.4)] active:scale-95 touch-manipulation"
-              >
-                Get In Touch
-              </a>
-              <a
-                href="/assets/images/muhammad_ali_resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 sm:flex-none text-center px-6 py-2.5 border border-[rgba(124,77,255,0.3)] text-white font-semibold rounded-full text-sm transition-all duration-300 hover:bg-[rgba(124,77,255,0.15)] active:scale-95 touch-manipulation"
-              >
-                Download CV
-              </a>
-            </div>
-          </motion.div>
+                <div className="flex flex-wrap gap-2">
+                  {st.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[12px] font-medium px-2.5 py-1 rounded-[8px] bg-[var(--bg-elevated)] border border-[var(--border-color)] text-[var(--text-secondary)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
-        {/* Service Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {services.map((service, i) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.4, delay: 0.08 * i, ease: 'easeOut' }}
-              className="glass rounded-xl p-5 sm:p-6 transition-all duration-300 hover:border-[rgba(124,77,255,0.3)] hover:shadow-[0_0_30px_rgba(124,77,255,0.1)]"
-            >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[rgba(124,77,255,0.1)] flex items-center justify-center mb-4">
-                <service.icon className="text-[#7c4dff]" size={22} />
+        {/* 2. TEACHING EXPERIENCE & PROFILE */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Portrait */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="lg:col-span-4 flex justify-center lg:justify-start"
+          >
+            <div className="w-full max-w-[330px] clay-card overflow-hidden">
+              <div className="aspect-[4/5] overflow-hidden bg-[var(--bg-secondary)]">
+                <img
+                  src="/assets/images/ali_portrait.jpg"
+                  alt="Muhammad Ali — AI Engineer and Startup Founder"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                />
               </div>
-              <h4 className="font-['Space_Grotesk'] text-base sm:text-lg font-medium text-white mb-2">
-                {service.title}
-              </h4>
-              <p className="text-[#a0a0b8] text-sm leading-relaxed">
-                {service.description}
+              <div className="p-4 border-t border-[var(--border-color)] bg-[var(--bg-surface)]">
+                <p className="text-[var(--text-primary)] font-semibold text-[15px]">
+                  Muhammad Ali Liaqat
+                </p>
+                <p className="text-[var(--text-secondary)] text-[13px] mt-0.5">
+                  Faisalabad, Pakistan · BS IT (UAF)
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Teaching & Engineering Details */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.45, delay: 0.08, ease: 'easeOut' }}
+            className="lg:col-span-8 space-y-5"
+          >
+            {/* Teaching Highlight */}
+            <div className="clay-card p-6">
+              <div className="flex items-center gap-3 mb-2.5">
+                <div className="w-10 h-10 rounded-[12px] bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
+                  <FiUsers size={19} />
+                </div>
+                <div>
+                  <h3 className="heading-card text-[var(--text-primary)]">
+                    Teaching Experience — iCodeGuru
+                  </h3>
+                  <p className="text-[13px] font-medium text-[var(--accent-primary)]">
+                    DSA Instructor &amp; Agentic AI Workshop Lead
+                  </p>
+                </div>
+              </div>
+              <p className="text-[var(--text-secondary)] text-[15px] leading-[1.68]">
+                Taught 200+ students Data Structures, Algorithms, programming fundamentals, and time
+                complexity at iCodeGuru, and led hands-on technical workshops on Agentic AI, LLMs,
+                tool use, and business automation.
               </p>
-            </motion.div>
-          ))}
+            </div>
+
+            {/* Product Management + Education */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="clay-card p-5 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-[12px] bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
+                  <FiBriefcase size={18} />
+                </div>
+                <div>
+                  <p className="text-[var(--text-primary)] text-[15px] font-semibold">
+                    CalmSteps Product Manager
+                  </p>
+                  <p className="text-[var(--text-secondary)] text-[13px] mt-0.5">
+                    Leading product execution, AI systems &amp; full-stack delivery
+                  </p>
+                </div>
+              </div>
+
+              <div className="clay-card p-5 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-[12px] bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
+                  <FiAward size={18} />
+                </div>
+                <div>
+                  <p className="text-[var(--text-primary)] text-[15px] font-semibold">
+                    BS Information Technology
+                  </p>
+                  <p className="text-[var(--text-secondary)] text-[13px] mt-0.5">
+                    University of Agriculture Faisalabad · CGPA 3.4 / 4.00 · 400+ LeetCode
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

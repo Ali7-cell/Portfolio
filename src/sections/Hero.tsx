@@ -1,122 +1,132 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FiChevronDown } from 'react-icons/fi';
+import { FiArrowRight, FiFileText, FiLayers } from 'react-icons/fi';
 
-export default function Hero() {
+interface HeroProps {
+  onOpenCaseStudy?: () => void;
+}
+
+const roles = [
+  'AI Engineer',
+  'Startup Founder of KiDoTales',
+  'CalmSteps Product Manager',
+];
+
+export default function Hero({ onOpenCaseStudy }: HeroProps) {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentRole = roles[roleIndex];
+
+    const handleTyping = () => {
+      if (!isDeleting) {
+        if (displayedText.length < currentRole.length) {
+          setDisplayedText(currentRole.slice(0, displayedText.length + 1));
+        } else {
+          setTimeout(() => setIsDeleting(true), 1500);
+        }
+      } else {
+        if (displayedText.length > 0) {
+          setDisplayedText(currentRole.slice(0, displayedText.length - 1));
+        } else {
+          setIsDeleting(false);
+          setRoleIndex((prev) => (prev + 1) % roles.length);
+        }
+      }
+    };
+
+    const speed = isDeleting ? 45 : 85;
+    const timer = setTimeout(handleTyping, speed);
+    return () => clearTimeout(timer);
+  }, [displayedText, isDeleting, roleIndex]);
+
   return (
     <section
       id="home"
-      className="relative min-h-[100dvh] flex flex-col items-center justify-center px-4 pt-20"
-      style={{ zIndex: 1 }}
+      className="relative min-h-[92dvh] flex items-center justify-center pt-28 pb-16 md:pt-32 md:pb-20 px-5 sm:px-6 overflow-hidden"
     >
-      {/* Profile Video */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
-        className="mb-6 sm:mb-8"
-      >
-        <div
-          className="relative w-[150px] h-[150px] sm:w-[170px] sm:h-[170px] md:w-[200px] md:h-[200px] rounded-full overflow-hidden"
-          style={{
-            border: '3px solid rgba(124, 77, 255, 0.4)',
-            animation: 'float 3s ease-in-out infinite, pulse-glow 3s ease-in-out infinite',
-            willChange: 'transform, box-shadow',
-          }}
+      {/* Blurred Background Photo */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <img
+          src="/assets/images/hero_bg.jpg"
+          alt=""
+          className="w-full h-full object-cover object-center scale-105 opacity-65 dark:opacity-50"
+          style={{ filter: 'blur(5px)' }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#F4F8FF]/50 via-[#F4F8FF]/35 to-[#F4F8FF] dark:from-[#0B1120]/55 dark:via-[#0B1120]/45 dark:to-[#0B1120]" />
+      </div>
+
+      {/* Open Main Body Content (No White Container) */}
+      <div className="relative z-10 max-w-[820px] w-full mx-auto text-center">
+        {/* Name */}
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="heading-hero mb-4"
         >
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className="w-full h-full object-cover"
-            style={{ willChange: 'auto' }}
+          Muhammad <span className="text-accent-gradient">Ali</span>
+        </motion.h1>
+
+        {/* Character-by-Character Typewriter Role */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4, delay: 0.15 }}
+          className="min-h-[44px] sm:min-h-[52px] flex items-center justify-center mb-10"
+        >
+          <p className="heading-sub text-[var(--accent-primary)] font-semibold">
+            <span>{displayedText}</span>
+            <span
+              className="inline-block w-[2.5px] h-[1.1em] bg-[var(--accent-primary)] ml-1 align-middle animate-pulse"
+              aria-hidden="true"
+            />
+          </p>
+        </motion.div>
+
+        {/* Action Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.25, ease: 'easeOut' }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-3.5"
+        >
+          <a
+            href="#projects"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="btn-primary w-full sm:w-auto"
           >
-            <source src="/assets/images/Ali.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </motion.div>
+            <span>Explore Projects</span>
+            <FiArrowRight size={17} />
+          </a>
 
-      {/* Greeting */}
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.15 }}
-        className="text-[#a0a0b8] text-base sm:text-lg md:text-xl mb-1 sm:mb-2"
-      >
-        Hi, I'm
-      </motion.p>
+          {onOpenCaseStudy && (
+            <button
+              type="button"
+              onClick={onOpenCaseStudy}
+              className="btn-secondary w-full sm:w-auto"
+            >
+              <FiLayers size={17} />
+              <span>My Journey</span>
+            </button>
+          )}
 
-      {/* Name */}
-      <motion.h1
-        initial={{ opacity: 0, y: 25 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.25 }}
-        className="font-['Space_Grotesk'] text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gradient text-center mb-3"
-      >
-        Muhammad Ali
-      </motion.h1>
-
-      {/* Title */}
-      <motion.p
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.35 }}
-        className="font-['Space_Grotesk'] text-base sm:text-lg md:text-2xl text-[#7c4dff] font-medium text-center mb-2 sm:mb-3"
-      >
-        AI Engineer
-      </motion.p>
-
-      {/* Tagline */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.45 }}
-        className="text-[#a0a0b8] text-xs sm:text-sm md:text-base italic text-center mb-7 sm:mb-8 px-4 max-w-[360px] sm:max-w-none leading-relaxed"
-      >
-        Architecting Autonomous AI Agents &amp; Scalable Full-Stack Systems
-        <br />
-        From Design to Deployment
-      </motion.p>
-
-      {/* CTA Buttons */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.55 }}
-        className="flex flex-wrap gap-3 sm:gap-4 justify-center mb-14 sm:mb-16"
-      >
-        <a
-          href="#contact"
-          onClick={(e) => {
-            e.preventDefault();
-            document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-          }}
-          className="px-6 sm:px-8 py-3 sm:py-3.5 bg-[#7c4dff] text-white font-semibold rounded-full text-sm md:text-base transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(124,77,255,0.4)] active:scale-95 touch-manipulation"
-        >
-          Get In Touch
-        </a>
-        <a
-          href="/assets/images/muhammad_ali_resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-6 sm:px-8 py-3 sm:py-3.5 border border-[rgba(124,77,255,0.3)] text-white font-semibold rounded-full text-sm md:text-base transition-all duration-300 hover:bg-[rgba(124,77,255,0.15)] hover:border-[rgba(124,77,255,0.5)] active:scale-95 touch-manipulation"
-        >
-          My Resume
-        </a>
-      </motion.div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.65 }}
-        className="flex flex-col items-center gap-2"
-        style={{ animation: 'bounce 1.5s ease-in-out infinite' }}
-      >
-        <span className="text-[#a0a0b8] text-xs sm:text-sm">Scroll</span>
-        <FiChevronDown className="text-[#a0a0b8]" size={18} />
-      </motion.div>
+          <a
+            href="/assets/images/muhammad_ali_resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary w-full sm:w-auto"
+          >
+            <FiFileText size={17} />
+            <span>Download CV</span>
+          </a>
+        </motion.div>
+      </div>
     </section>
   );
 }

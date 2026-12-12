@@ -1,121 +1,146 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
+import {
+  FiCpu,
+  FiCode,
+  FiLayout,
+  FiServer,
+  FiDatabase,
+  FiCloud,
+} from 'react-icons/fi';
 
-type SkillCategory = 'all' | 'frontend' | 'backend' | 'AI' | 'tools';
-
-interface Skill {
-  name: string;
-  category: SkillCategory;
-  level: number;
+interface SkillGroup {
+  title: string;
+  icon: React.ComponentType<{ size?: number }>;
+  items: string[];
 }
 
-const skills: Skill[] = [
-  { name: 'Python for AI/ML', category: 'AI', level: 95 },
-  { name: 'LangChain \u0026 RAG', category: 'AI', level: 90 },
-  { name: 'Agentic AI Systems', category: 'AI', level: 90 },
-  { name: 'OpenAI SDKs', category: 'AI', level: 90 },
-  { name: 'Flutter Development', category: 'frontend', level: 90 },
-  { name: 'React.js / Next.js', category: 'frontend', level: 85 },
-  { name: 'Node.js \u0026 Express', category: 'backend', level: 90 },
-  { name: 'FastAPI', category: 'backend', level: 85 },
-  { name: 'Firebase \u0026 Firestore', category: 'backend', level: 85 },
-  { name: 'MongoDB \u0026 PostgreSQL', category: 'backend', level: 80 },
-  { name: 'n8n \u0026 Make.com', category: 'tools', level: 90 },
-  { name: 'Git \u0026 GitHub', category: 'tools', level: 90 },
+const skillGroups: SkillGroup[] = [
+  {
+    title: 'AI & Agentic Systems',
+    icon: FiCpu,
+    items: [
+      'Agentic AI',
+      'LLMs',
+      'LangChain',
+      'LangGraph',
+      'RAG',
+      'MCP',
+      'CrewAI',
+      'OpenAI Agents SDK',
+      'Claude Code SDK',
+      'n8n',
+      'Make.com',
+      'PyTorch',
+      'TensorFlow',
+    ],
+  },
+  {
+    title: 'Programming Languages',
+    icon: FiCode,
+    items: ['Python', 'C / C++', 'JavaScript (ES6+)', 'TypeScript', 'Dart', 'SQL', 'C#'],
+  },
+  {
+    title: 'Frontend & Mobile',
+    icon: FiLayout,
+    items: [
+      'React',
+      'Next.js',
+      'Flutter',
+      'React Native',
+      'Expo',
+      'Tailwind CSS',
+      'HTML5 / CSS3',
+      'Redux Toolkit',
+    ],
+  },
+  {
+    title: 'Backend & APIs',
+    icon: FiServer,
+    items: ['FastAPI', 'Node.js', 'Express.js', 'REST APIs', 'BLE Sensor Integration'],
+  },
+  {
+    title: 'Databases',
+    icon: FiDatabase,
+    items: [
+      'PostgreSQL',
+      'Supabase',
+      'Neon',
+      'MongoDB Atlas',
+      'Firebase / Firestore',
+      'MySQL',
+      'SQLite',
+    ],
+  },
+  {
+    title: 'Cloud & DevOps Tools',
+    icon: FiCloud,
+    items: [
+      'Git',
+      'GitHub',
+      'GitHub Actions',
+      'Docker',
+      'Cloudflare',
+      'Vercel',
+      'AWS',
+      'GCP',
+      'Postman',
+      'Cursor',
+    ],
+  },
 ];
-
-const categories: { label: string; value: SkillCategory }[] = [
-  { label: 'All', value: 'all' },
-  { label: 'Frontend', value: 'frontend' },
-  { label: 'Backend', value: 'backend' },
-  { label: 'AI', value: 'AI' },
-  { label: 'Tools', value: 'tools' },
-];
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-100px' },
-  transition: { duration: 0.6, ease: 'easeOut' as const },
-};
 
 export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState<SkillCategory>('all');
-
-  const filteredSkills =
-    activeCategory === 'all'
-      ? skills
-      : skills.filter((s) => s.category === activeCategory);
-
   return (
-    <section id="skills" className="relative py-24 md:py-32 px-4" style={{ zIndex: 1 }}>
+    <section id="skills" className="relative py-[65px] md:py-[100px] px-5 sm:px-6">
       <div className="max-w-[1200px] mx-auto">
-        {/* Section Title */}
-        <motion.h2
-          {...fadeInUp}
-          className="font-['Space_Grotesk'] text-3xl md:text-4xl font-semibold text-center mb-8"
-        >
-          My <span className="text-gradient">Skills</span>
-        </motion.h2>
-
-        {/* Filter Tabs */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
-          className="flex flex-wrap justify-center gap-2 mb-12"
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="mb-12"
         >
-          {categories.map((cat) => (
-            <button
-              key={cat.value}
-              onClick={() => setActiveCategory(cat.value)}
-              className={`px-4 sm:px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 touch-manipulation ${
-                activeCategory === cat.value
-                  ? 'bg-[#7c4dff] text-white'
-                  : 'text-[#a0a0b8] hover:text-white hover:bg-[rgba(124,77,255,0.1)]'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+          <span className="text-label uppercase text-[var(--accent-primary)] block mb-2">
+            Technical Stack
+          </span>
+          <h2 className="heading-section mb-3">Skills &amp; Technologies</h2>
+          <p className="text-body max-w-[600px]">
+            Core frameworks, AI tooling, databases, and cloud platforms powering my startups,
+            client builds, and hackathon systems.
+          </p>
         </motion.div>
 
-        {/* Skills Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
-        >
-          {filteredSkills.map((skill, i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skillGroups.map((group, idx) => (
             <motion.div
-              key={skill.name}
-              layout
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4, delay: i * 0.06, ease: 'easeOut' }}
-              className="glass rounded-xl p-5"
+              key={group.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.4, delay: idx * 0.05, ease: 'easeOut' }}
+              whileHover={{ y: -4 }}
+              className="clay-card p-6 flex flex-col"
             >
-              <div className="flex items-center justify-between mb-3">
-                <h4 className="font-['Space_Grotesk'] text-base font-medium text-white">
-                  {skill.name}
-                </h4>
-                <span className="text-[#a0a0b8] text-sm">{skill.level}%</span>
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-10 h-10 rounded-[12px] bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
+                  <group.icon size={19} />
+                </div>
+                <h3 className="heading-card text-[var(--text-primary)]">{group.title}</h3>
               </div>
-              <div className="h-1.5 rounded-full bg-[rgba(124,77,255,0.15)] overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${skill.level}%` }}
-                  viewport={{ once: true, margin: '-50px' }}
-                  transition={{ duration: 1, ease: 'easeOut', delay: 0.1 + i * 0.05 }}
-                  className="h-full rounded-full"
-                  style={{
-                    background: 'linear-gradient(90deg, #7c4dff, #b388ff)',
-                  }}
-                />
+
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-3 py-1.5 rounded-[10px] bg-[var(--bg-elevated)] border border-[var(--border-color)] text-[var(--text-primary)] text-[13px] font-medium hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors"
+                  >
+                    {skill}
+                  </span>
+                ))}
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
